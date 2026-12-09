@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+/* F · Glow: dark year-in-review. Blurred light bands, grain, one huge stat dead centre. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0A0F1A;color:#F5B335;font-family:Lexend,sans-serif;text-align:center}
+.bands{position:absolute;inset:0}
+body::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;left:0;right:0;top:60px;font:500 20px "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:#F4EFE6;opacity:.6}
+.k{position:absolute;left:110px;right:110px;top:370px;font-weight:500;font-size:40px;line-height:1.25}
+.big{position:absolute;left:0;right:0;top:470px;font-weight:700;font-size:330px;line-height:1;letter-spacing:-.04em}
+.s{position:absolute;left:160px;right:160px;top:880px;font-weight:500;font-size:40px;line-height:1.25}
+h1{display:none;position:absolute;left:80px;right:80px;top:880px;font-weight:700;font-size:96px;line-height:.95;letter-spacing:-.02em}
+.ph{display:none;position:absolute;left:290px;top:330px;width:500px;height:500px;border-radius:50%;background-size:cover;box-shadow:0 0 120px 30px rgba(17,109,138,.55),0 0 40px 6px rgba(245,179,53,.45)}
+.foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font:500 22px "IBM Plex Mono",monospace;color:#F4EFE6;opacity:.85}
+.foot img{width:80px}
+/* no stat: photo in a glowing disc, headline below */
+body.nobig .big{display:none}
+body.nobig .ph,body.nobig h1{display:block}
+body.nobig .k{top:200px}
+body.nobig .s{top:1110px;font-size:34px}
+</style></head><body>
+<svg class="bands" viewBox="0 0 1080 1350" preserveAspectRatio="none">
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#116D8A"/><stop offset=".45" stop-color="#F5B335"/><stop offset=".7" stop-color="#F4EFE6"/><stop offset="1" stop-color="#2E6FD8"/></linearGradient>
+  </defs>
+  <g filter="url(#b)" fill="none" stroke="url(#g)" opacity=".9">
+    <ellipse cx="540" cy="-120" rx="900" ry="300" stroke-width="70"/>
+    <ellipse cx="540" cy="-120" rx="760" ry="200" stroke-width="40" opacity=".7"/>
+    <ellipse cx="540" cy="1470" rx="900" ry="300" stroke-width="70"/>
+    <ellipse cx="540" cy="1470" rx="760" ry="200" stroke-width="40" opacity=".7"/>
+  </g>
+</svg>
+<div class="top">DCU Padel · Wrapped 2026/27</div>
+<div class="k" data-f="k"></div>
+<div class="big" data-f="big"></div>
+<div class="ph" data-img></div>
+<h1 data-f="h1"></h1>
+<div class="s" data-f="s"></div>
+<div class="foot"><span>@dcupadelclub</span><img src="{{ASSETS}}/crest-white.svg"></div>
+<script>{{FILL}}</script>
+<script>if (!p.big) document.body.classList.add('nobig');</script>
+</body></html>

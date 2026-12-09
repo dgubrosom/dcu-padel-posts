@@ -15,7 +15,7 @@ import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STYLES = ["a-members-club", "b-matchday", "c-scrapbook", "d-court-lines", "e-wrapped"]
+STYLES = ["a-members-club", "b-matchday", "c-scrapbook", "d-court-lines", "e-wrapped", "f-glow"]
 FIELDS = ["kicker", "headline", "sub", "sub2", "big"]
 
 FILL = """const p=%s;

@@ -1,6 +1,6 @@
 # dcu-padel-posts
 
-A Claude skill and CLI that turns one photo into DCU Padel Club Instagram posts in five brand styles.
+A Claude skill and CLI that turns one photo into DCU Padel Club Instagram posts in six brand styles.
 
 | Style | Personality |
 |---|---|
@@ -9,6 +9,7 @@ A Claude skill and CLI that turns one photo into DCU Padel Club Instagram posts 
 | `c-scrapbook` | Friendly and welcoming to beginners |
 | `d-court-lines` | Clean, modern and graphic |
 | `e-wrapped` | Year-in-review: big stats, loud colour blocks |
+| `f-glow` | Dark year-in-review: glowing bands, one huge stat |
 
 ```bash
 python3 render.py --photo team.jpg --kicker "9 Nov · Dublin Sports Dome" \
@@ -16,7 +17,7 @@ python3 render.py --photo team.jpg --kicker "9 Nov · Dublin Sports Dome" \
   --sub2 "Thanks to everyone who came" --big 48 --out out/first-serve
 ```
 
-The output is five 1080×1350 JPGs (PNG off macOS).
+The output is six 1080×1350 JPGs (PNG off macOS).
 
 - **Batch mode:** `--batch posts.json` (see `examples/example.json`)
 - **Self-test:** `--check`
