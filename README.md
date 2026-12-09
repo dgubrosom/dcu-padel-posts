@@ -22,12 +22,14 @@ The output is four 1080×1350 JPGs (PNG off macOS).
 
 **Requirements:** Python 3 (stdlib only), Google Chrome, and an internet connection for Google Fonts.
 
-## Use as a Claude skill
+## Use as a Claude or Codex skill
 Clone into your skills folder:
 ```bash
 git clone https://github.com/dgubrosom/dcu-padel-posts ~/.claude/skills/dcu-padel-posts
 ```
-Then ask Claude for "a DCU Padel post from this photo". The rules Claude follows are in `SKILL.md`.
+For **Codex**, clone into `~/.codex/skills/dcu-padel-posts` instead. It uses the same `SKILL.md` format. Any other agent, or a person, can run `render.py` directly.
+
+Then ask for "a DCU Padel post from this photo". The rules the agent follows are in `SKILL.md`.
 
 ## Change a style
 Each style is one HTML file in `templates/`. Text fields are filled by `data-f="k|h|h1|s|s2|big"` and the photo by `data-img`. Edit the CSS and re-run.
