@@ -25,7 +25,7 @@ The output is four 1080×1350 JPGs (PNG off macOS).
 ## Use as a Claude skill
 Clone into your skills folder:
 ```bash
-git clone <this repo> ~/.claude/skills/dcu-padel-posts
+git clone https://github.com/dgubrosom/dcu-padel-posts ~/.claude/skills/dcu-padel-posts
 ```
 Then ask Claude for "a DCU Padel post from this photo". The rules Claude follows are in `SKILL.md`.
 
