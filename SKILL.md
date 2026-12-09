@@ -1,11 +1,11 @@
 ---
 name: dcu-padel-posts
-description: Turn a photo plus event details into DCU Padel Club Instagram posts (1080x1350) in the club's 4 brand styles at once: Members' Club, Matchday, Scrapbook and Court Lines. Use when someone wants a DCU Padel post, announcement, recap, event graphic or feed image made from a photo.
+description: Turn a photo plus event details into DCU Padel Club Instagram posts (1080x1350) in the club's 5 brand styles at once: Members' Club, Matchday, Scrapbook, Court Lines and Wrapped. Use when someone wants a DCU Padel post, announcement, recap, event graphic or feed image made from a photo.
 ---
 
 # DCU Padel posts
 
-One photo and a few words in, four finished posts out: `a-members-club`, `b-matchday`, `c-scrapbook` and `d-court-lines`.
+One photo and a few words in, five finished posts out: `a-members-club`, `b-matchday`, `c-scrapbook`, `d-court-lines` and `e-wrapped`.
 
 ## Steps
 
@@ -18,18 +18,19 @@ One photo and a few words in, four finished posts out: `a-members-club`, `b-matc
    | `headline` | 2-3 words, `\|` = line break | `The First\|Serve` |
    | `sub` | One fact | `48 tickets gone in 20 minutes` |
    | `sub2` | One short extra line | `Link in bio` |
-   | `big` | One number for Matchday (≤3 characters) | `48`, `€4` |
-4. **Render all four:**
+   | `big` | One number for Matchday and Wrapped (≤3 characters; leave empty on Wrapped to make the headline the hero) | `48`, `€4` |
+4. **Render all five:**
    ```bash
    python3 render.py --photo PHOTO --kicker "..." --headline "Line 1|Line 2" --sub "..." --sub2 "..." --big "..." --out OUT_DIR
    ```
    Add `--pos "50% 20%"` to move the crop (x% y%) when a face or racket gets cut. Use `--styles a-members-club,b-matchday` for only some styles. For several posts, use `--batch posts.json` (see `examples/example.json`).
 5. **Look at every output image** before handing it over. Check that the text doesn't run into the photo or other text, faces aren't cropped, and nothing is misspelled. Fix with `--pos` or shorter text, then re-render.
-6. **Hand over** the four files and say which style fits the post:
+6. **Hand over** the five files and say which style fits the post:
    - **Members' Club:** sponsors and anything formal
    - **Matchday:** tournaments and sell-outs
    - **Scrapbook:** recaps and beginner recruitment
    - **Court Lines:** a consistent grid
+   - **Wrapped:** end-of-semester/year recaps built around stats (inspired by year-in-review posts, in club colours only; never use Spotify's name, logo or green)
 
 ## Rules
 - Use the crest as supplied in `assets/`. Never redraw it or put it through image generation.

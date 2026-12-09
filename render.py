@@ -15,7 +15,7 @@ import argparse, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STYLES = ["a-members-club", "b-matchday", "c-scrapbook", "d-court-lines"]
+STYLES = ["a-members-club", "b-matchday", "c-scrapbook", "d-court-lines", "e-wrapped"]
 FIELDS = ["kicker", "headline", "sub", "sub2", "big"]
 
 FILL = """const p=%s;
@@ -103,8 +103,8 @@ def main():
             p["photo"] = str((ex.parent / p["photo"]).resolve())
         with tempfile.TemporaryDirectory() as t:
             files = render(posts[0], t, STYLES)
-            assert len(files) == 4 and all(f.stat().st_size > 50_000 for f in files), files
-        print("check ok: 4 styles rendered")
+            assert len(files) == len(STYLES) and all(f.stat().st_size > 50_000 for f in files), files
+        print(f"check ok: {len(STYLES)} styles rendered")
         return
 
     if o.batch:

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@600&display=block" rel="stylesheet">
+<style>
+/* E · Wrapped: year-in-review energy. Big stats, loud colour blocks, playful shapes. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:"Bricolage Grotesque",sans-serif;background:var(--bg);color:var(--fg)}
+.blob{position:absolute;border-radius:50%;background:var(--ac)}
+.b1{width:900px;height:900px;right:-380px;top:-300px}
+.b2{width:480px;height:480px;left:-260px;bottom:-310px;background:var(--ac2)}
+.wave{position:absolute;left:0;right:0;top:560px;width:1080px}
+.top{position:absolute;left:64px;right:64px;top:58px;display:flex;justify-content:space-between;font:600 20px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.k{position:absolute;left:64px;top:150px;font-weight:500;font-size:40px;line-height:1.1;white-space:nowrap}
+.big{position:absolute;left:52px;top:215px;font-weight:800;font-size:380px;line-height:1;letter-spacing:-.05em}
+.s{position:absolute;left:64px;top:600px;max-width:560px;font-weight:800;font-size:58px;line-height:1.02;letter-spacing:-.02em}
+.ph{position:absolute;right:64px;top:700px;width:560px;height:470px;background-size:cover;border-radius:36px;transform:rotate(-4deg);border:10px solid var(--fg);box-shadow:18px 18px 0 var(--ac)}
+h1{position:absolute;left:64px;top:840px;width:400px;font-weight:800;font-size:92px;line-height:.92;letter-spacing:-.03em}
+.s2{position:absolute;left:64px;top:1110px;width:400px;font-weight:500;font-size:30px;line-height:1.2}
+.foot{position:absolute;left:64px;right:64px;bottom:50px;display:flex;justify-content:space-between;align-items:center;font:600 22px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.foot img{width:84px}
+/* no stat: headline takes the big slot */
+body.nobig .big{display:none}
+body.nobig h1{top:225px;width:950px;font-size:150px}
+body.nobig .s{top:655px}
+body.nobig .ph{top:760px;height:420px}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<svg class="wave" viewBox="0 0 1080 60"><path d="M0 30 Q 45 0 90 30 T 180 30 T 270 30 T 360 30 T 450 30 T 540 30 T 630 30 T 720 30 T 810 30 T 900 30 T 990 30 T 1080 30" fill="none" stroke="var(--fg)" stroke-width="6" opacity=".25"/></svg>
+<div class="top"><span>DCU Padel · Wrapped</span><span>2026/27</span></div>
+<div class="k" data-f="k"></div>
+<div class="big" data-f="big"></div>
+<div class="s" data-f="s"></div>
+<h1 data-f="h"></h1>
+<div class="s2" data-f="s2"></div>
+<div class="ph" data-img></div>
+<div class="foot"><span>@dcupadelclub</span><img id="crest" src="{{ASSETS}}/crest-white.svg"></div>
+<script>{{FILL}}</script>
+<script>
+// ponytail: palette picked from a hash of the headline, so each slide in a carousel gets its own colours with no extra field.
+const PAL = [
+  ['#13294B', '#F4EFE6', '#F5B335', '#116D8A', 'white'],
+  ['#F5B335', '#13294B', '#116D8A', '#F4EFE6', 'navy'],
+  ['#116D8A', '#F4EFE6', '#13294B', '#F5B335', 'white'],
+  ['#F4EFE6', '#13294B', '#F5B335', '#116D8A', 'navy'],
+];
+const hsh = [...p.h.join('')].reduce((a, c) => a + c.charCodeAt(0), 0);
+const [bg, fg, ac, ac2, crest] = PAL[hsh % PAL.length];
+const r = document.body.style;
+r.setProperty('--bg', bg); r.setProperty('--fg', fg); r.setProperty('--ac', ac); r.setProperty('--ac2', ac2);
+if (crest === 'navy') document.getElementById('crest').src = document.getElementById('crest').src.replace('crest-white', 'crest-navy-mono');
+if (!p.big) document.body.classList.add('nobig');
+</script></body></html>
