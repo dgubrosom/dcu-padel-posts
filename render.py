@@ -23,7 +23,8 @@ document.querySelectorAll('[data-img]').forEach(e=>{e.style.backgroundImage=`url
 document.querySelectorAll('[data-f]').forEach(e=>{const f=e.dataset.f;
  e.textContent='';
  if(f==='h'){p.h.forEach((l,i)=>{if(i)e.append(document.createElement('br'));e.append(l)})}
- else e.textContent = f==='h1' ? p.h.join(' ') : (p[f]||'');});"""
+ else e.textContent = f==='h1' ? p.h.join(' ') : (p[f]||'');});
+['k','s','s2','big'].forEach(f=>{if(!p[f])document.body.classList.add('no-'+f)});  // templates hide what's empty"""
 
 
 def chrome():
