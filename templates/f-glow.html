@@ -1,17 +1,17 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
 <style>
-/* F · Glow: dark year-in-review. Blurred light bands, grain, one huge stat dead centre. */
+/* F · Glow: Wrapped-style year-in-review (palette and feel only, no Spotify logo or name). Blurred light bands, grain, one huge stat dead centre. */
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#0A0F1A;color:#F5B335;font-family:Lexend,sans-serif;text-align:center}
+body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#121212;color:var(--tx);font-family:Figtree,sans-serif;text-align:center}
 .bands{position:absolute;inset:0}
 body::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .top{position:absolute;left:0;right:0;top:60px;font:500 20px "IBM Plex Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:#F4EFE6;opacity:.6}
-.k{position:absolute;left:110px;right:110px;top:370px;font-weight:500;font-size:40px;line-height:1.25}
-.big{position:absolute;left:0;right:0;top:470px;font-weight:700;font-size:330px;line-height:1;letter-spacing:-.04em}
-.s{position:absolute;left:160px;right:160px;top:880px;font-weight:500;font-size:40px;line-height:1.25}
-h1{display:none;position:absolute;left:80px;right:80px;top:880px;font-weight:700;font-size:96px;line-height:.95;letter-spacing:-.02em}
-.ph{display:none;position:absolute;left:290px;top:330px;width:500px;height:500px;border-radius:50%;background-size:cover;box-shadow:0 0 120px 30px rgba(17,109,138,.55),0 0 40px 6px rgba(245,179,53,.45)}
+.k{position:absolute;left:110px;right:110px;top:370px;font-weight:600;font-size:40px;line-height:1.25}
+.big{position:absolute;left:0;right:0;top:470px;font-weight:800;font-size:330px;line-height:1;letter-spacing:-.04em}
+.s{position:absolute;left:160px;right:160px;top:880px;font-weight:600;font-size:40px;line-height:1.25}
+h1{display:none;position:absolute;left:80px;right:80px;top:880px;font-weight:800;font-size:96px;line-height:.95;letter-spacing:-.02em}
+.ph{display:none;position:absolute;left:290px;top:330px;width:500px;height:500px;border-radius:50%;background-size:cover;box-shadow:0 0 140px 40px var(--c1),0 0 50px 8px var(--c2)}
 .foot{position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font:500 22px "IBM Plex Mono",monospace;color:#F4EFE6;opacity:.85}
 .foot img{width:80px}
 /* no stat: photo in a glowing disc, headline below */
@@ -23,7 +23,7 @@ body.nobig .s{top:1110px;font-size:34px}
 <svg class="bands" viewBox="0 0 1080 1350" preserveAspectRatio="none">
   <defs>
     <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
-    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#116D8A"/><stop offset=".45" stop-color="#F5B335"/><stop offset=".7" stop-color="#F4EFE6"/><stop offset="1" stop-color="#2E6FD8"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset=".35" stop-color="var(--c2)"/><stop offset=".65" stop-color="var(--c3)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient>
   </defs>
   <g filter="url(#b)" fill="none" stroke="url(#g)" opacity=".9">
     <ellipse cx="540" cy="-120" rx="900" ry="300" stroke-width="70"/>
@@ -40,5 +40,16 @@ body.nobig .s{top:1110px;font-size:34px}
 <div class="s" data-f="s"></div>
 <div class="foot"><span>@dcupadelclub</span><img src="{{ASSETS}}/crest-white.svg"></div>
 <script>{{FILL}}</script>
-<script>if (!p.big) document.body.classList.add('nobig');</script>
+<script>
+// Wrapped-style palettes: [text, band1, band2, band3]; picked from a hash of the headline so slides differ.
+const PAL = [
+  ['#CDF564', '#6E4BF2', '#CDF564', '#5FE0E8'],
+  ['#CDF564', '#FF5A5F', '#A88BFA', '#CDF564'],
+  ['#FFB3E6', '#6E4BF2', '#FF5A5F', '#FFB3E6'],
+  ['#5FE0E8', '#1E3BD6', '#5FE0E8', '#CDF564'],
+];
+const n = [...p.h.join('')].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length;
+['--tx', '--c1', '--c2', '--c3'].forEach((k, i) => document.body.style.setProperty(k, PAL[n][i]));
+if (!p.big) document.body.classList.add('nobig');
+</script>
 </body></html>

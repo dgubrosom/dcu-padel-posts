@@ -9,7 +9,7 @@ A Claude skill and CLI that turns one photo into DCU Padel Club Instagram posts 
 | `c-scrapbook` | Friendly and welcoming to beginners |
 | `d-court-lines` | Clean, modern and graphic |
 | `e-wrapped` | Year-in-review: big stats, loud colour blocks |
-| `f-glow` | Dark year-in-review: glowing bands, one huge stat |
+| `f-glow` | Wrapped-style: black, purple/lime/coral glow, one huge stat |
 
 ```bash
 python3 render.py --photo team.jpg --kicker "9 Nov · Dublin Sports Dome" \
